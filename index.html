@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6c2bd9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Loja de produtos - PWA">
+    <title>Minha Loja</title>
+    <link rel="icon" href="icone.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icone.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Minha Loja</h1>
+                <p>Produtos selecionados para você</p>
+            </div>
+            <button id="installBtn" class="btn install-btn" hidden>Instalar</button>
+        </header>
+
+        <section id="botaoNovoProdutoSection" class="section">
+            <button class="btn btn-large btn-success" onclick="toggleFormSection()">
+                + Novo Produto
+            </button>
+        </section>
+
+        <section id="formSection" class="section form-section">
+            <h2>Cadastrar Produto</h2>
+            <form id="produtoForm">
+                <div class="form-group">
+                    <label for="nomeProduto">Nome do produto</label>
+                    <input type="text" id="nomeProduto" placeholder="Escreva o nome do produto" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="descricao">Descrição do produto</label>
+                    <textarea id="descricao" placeholder="Descreva o produto" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="preco">Preço (R$)</label>
+                    <input type="number" id="preco" placeholder="Valor" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="imagem">Imagem do produto</label>
+                    <input type="url" id="imagem" placeholder="Cole aqui o link da imagem" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar produto</button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleFormSection()">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="tabelaSection" class="section">
+            <h2>Produtos da Loja</h2>
+            <div id="produtoList" class="produto-list">
+                <p class="empty-message">Nenhum produto cadastrado.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Minha Loja • Catálogo de Produtos</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
